@@ -1,0 +1,118 @@
+{
+  "dataset": "HDFS",
+  "model_type": "SVC",
+  "hyperparameters": {
+    "kernel": "linear",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "cache_size": 1024
+  },
+  "feature_columns": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29"
+  ],
+  "target_column": "Label",
+  "class_mapping": {
+    "Normal": 0,
+    "Anomaly": 1
+  },
+  "training_row_count": 30000,
+  "training_split_row_count": 460048,
+  "sample": {
+    "used": true,
+    "sample_rows": 30000,
+    "method": "stratified train_test_split on training CSV only",
+    "train_size": 30000,
+    "random_state": 42,
+    "sample_class_counts": {
+      "0": 29122,
+      "1": 878
+    }
+  },
+  "random_seed": 42,
+  "evaluation": {
+    "accuracy": 0.998834914314034,
+    "precision_positive": 0.9630584192439863,
+    "recall_positive": 0.9985154394299287,
+    "f1_positive": 0.980466472303207,
+    "false_positive_rate": 0.0011554480720139728,
+    "confusion_matrix": [
+      [
+        111516,
+        129
+      ],
+      [
+        5,
+        3363
+      ]
+    ],
+    "classification_report": {
+      "Normal": {
+        "precision": 0.9999551653948584,
+        "recall": 0.998844551927986,
+        "f1-score": 0.9993995501106799,
+        "support": 111645.0
+      },
+      "Anomaly": {
+        "precision": 0.9630584192439863,
+        "recall": 0.9985154394299287,
+        "f1-score": 0.980466472303207,
+        "support": 3368.0
+      },
+      "accuracy": 0.998834914314034,
+      "macro avg": {
+        "precision": 0.9815067923194223,
+        "recall": 0.9986799956789574,
+        "f1-score": 0.9899330112069435,
+        "support": 115013.0
+      },
+      "weighted avg": {
+        "precision": 0.9988746941347736,
+        "recall": 0.998834914314034,
+        "f1-score": 0.9988451205587549,
+        "support": 115013.0
+      }
+    },
+    "test_rows": 115013,
+    "prediction_seconds": 0.30919279999943683,
+    "fit_seconds": 0.5357893999971566
+  },
+  "preprocessing_artifact": "models/hdfs/preprocessor.joblib",
+  "preprocessing_reconstruction": {
+    "status": "refitted on the exact training partition and verified against processed CSVs",
+    "max_absolute_difference": 0.0,
+    "test_max_absolute_difference": 0.0
+  },
+  "hdfs_random_split_caveat": "Random row split: 114968 of 115013 test rows share a feature-row fingerprint with at least one training row. This is repeated-pattern overlap, not evidence that source row IDs overlap; the high random-split score is not proof of generalization to unseen event patterns.",
+  "software": {
+    "python": "3.13.2",
+    "scikit_learn": "1.9.1"
+  }
+}

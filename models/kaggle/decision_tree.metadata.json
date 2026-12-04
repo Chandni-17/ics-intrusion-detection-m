@@ -1,0 +1,99 @@
+{
+  "dataset": "Kaggle",
+  "model_type": "DecisionTreeClassifier",
+  "hyperparameters": {
+    "max_depth": 12,
+    "min_samples_leaf": 2,
+    "random_state": 42,
+    "class_weight": null
+  },
+  "feature_columns": [
+    "network_packet_size",
+    "login_attempts",
+    "session_duration",
+    "ip_reputation_score",
+    "failed_logins",
+    "unusual_time_access",
+    "protocol_type_ICMP",
+    "protocol_type_TCP",
+    "protocol_type_UDP",
+    "encryption_used_AES",
+    "encryption_used_DES",
+    "encryption_used_None",
+    "browser_type_Chrome",
+    "browser_type_Edge",
+    "browser_type_Firefox",
+    "browser_type_Safari",
+    "browser_type_Unknown"
+  ],
+  "target_column": "attack_detected",
+  "class_mapping": {
+    "Normal": 0,
+    "Attack": 1
+  },
+  "training_row_count": 7629,
+  "training_split_row_count": 7629,
+  "sample": {
+    "used": false,
+    "method": "full training CSV"
+  },
+  "random_seed": 42,
+  "evaluation": {
+    "accuracy": 0.8778825995807128,
+    "precision_positive": 0.9682779456193353,
+    "recall_positive": 0.7514654161781946,
+    "f1_positive": 0.8462046204620463,
+    "false_positive_rate": 0.01990521327014218,
+    "confusion_matrix": [
+      [
+        1034,
+        21
+      ],
+      [
+        212,
+        641
+      ]
+    ],
+    "classification_report": {
+      "Normal": {
+        "precision": 0.8298555377207063,
+        "recall": 0.9800947867298578,
+        "f1-score": 0.8987396784006954,
+        "support": 1055.0
+      },
+      "Attack": {
+        "precision": 0.9682779456193353,
+        "recall": 0.7514654161781946,
+        "f1-score": 0.8462046204620463,
+        "support": 853.0
+      },
+      "accuracy": 0.8778825995807128,
+      "macro avg": {
+        "precision": 0.8990667416700209,
+        "recall": 0.8657801014540263,
+        "f1-score": 0.8724721494313707,
+        "support": 1908.0
+      },
+      "weighted avg": {
+        "precision": 0.8917393500569383,
+        "recall": 0.8778825995807128,
+        "f1-score": 0.8752530932740352,
+        "support": 1908.0
+      }
+    },
+    "test_rows": 1908,
+    "prediction_seconds": 0.0014298000023700297,
+    "fit_seconds": 0.02410740000050282
+  },
+  "preprocessing_artifact": "models/kaggle/preprocessor.joblib",
+  "preprocessing_reconstruction": {
+    "status": "refitted on the exact training partition and verified against processed CSVs",
+    "max_absolute_difference": 0.0,
+    "test_max_absolute_difference": 0.0
+  },
+  "hdfs_random_split_caveat": null,
+  "software": {
+    "python": "3.13.2",
+    "scikit_learn": "1.9.1"
+  }
+}
