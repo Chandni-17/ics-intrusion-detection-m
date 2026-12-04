@@ -227,3 +227,4 @@ __marimo__/
 data/raw/
 data/processed/
 .env
+results/test/
