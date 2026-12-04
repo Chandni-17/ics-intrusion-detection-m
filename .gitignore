@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project-specific rules ---
+.venv/
+data/raw/
+data/processed/
+.env
