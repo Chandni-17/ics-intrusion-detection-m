@@ -226,4 +226,7 @@ __marimo__/
 .venv/
 data/raw/
 data/processed/
+
 .env
+results/test/
+data/nsl_kdd/
