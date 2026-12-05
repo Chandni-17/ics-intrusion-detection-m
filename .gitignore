@@ -229,3 +229,4 @@ data/processed/
 
 .env
 results/test/
+data/nsl_kdd/
