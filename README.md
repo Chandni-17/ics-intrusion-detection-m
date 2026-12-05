@@ -48,7 +48,7 @@ It works with three public datasets:
 
 ## Project Structure
 
-text
+```text
 ics-intrusion-detection-m/
 │
 ├── app/
@@ -86,50 +86,50 @@ ics-intrusion-detection-m/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-
+```
 
 ## Installation and Setup
 
 ### 1. Clone the repository
 
-bash
+```bash
 git clone https://github.com/Chandni-17/ics-intrusion-detection-m.git
 cd ics-intrusion-detection-m
-
+```
 
 ### 2. Create a virtual environment
 
-bash
+```bash
 python -m venv .venv
-
+```
 
 ### 3. Activate the environment
 
-*Windows PowerShell:*
+**Windows PowerShell:**
 
-powershell
+```powershell
 .venv\Scripts\Activate.ps1
-
+```
 
 ### 4. Install dependencies
 
-bash
+```bash
 python -m pip install -r requirements.txt
-
+```
 
 ## Run the Dashboard Locally
 
 Start the Streamlit application:
 
-bash
+```bash
 python -m streamlit run app/dashboard.py
-
+```
 
 The dashboard will open in your browser, usually at:
 
-text
+```text
 http://localhost:8501
-
+```
 
 You can also use the live dashboard link without running the application locally.
 
@@ -163,8 +163,36 @@ The dashboard uses saved model artifacts and available evaluation summaries. Som
 
 Run the project tests using:
 
-bash
+```bash
 python -m pytest -v
+```
 
+## Team Contributions
 
-## Tea…
+This project was developed collaboratively.
+
+**Member A**
+- Kaggle dataset exploration and preparation
+- HDFS preprocessing and inference integration
+- Shared model evaluation functionality
+- Model prediction pipeline
+- Streamlit dashboard development
+- Dashboard testing and integration
+
+**Member B**
+- NSL-KDD dataset integration
+- Decision Tree and SVM training on NSL-KDD
+- Model comparison and evaluation artifacts
+
+## Future Improvements
+
+- Support for additional industrial log datasets
+- Real-time log monitoring
+- Improved anomaly detection models
+- More comprehensive dataset comparisons
+- Alert generation for suspicious activities
+- Integration with industrial security monitoring systems
+
+## License
+
+This project is developed for academic and educational purposes.
