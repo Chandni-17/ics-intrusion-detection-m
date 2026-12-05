@@ -33,6 +33,7 @@ METADATA_FILES = (
     ("HDFS", "SVM (Linear)", Path("models/hdfs/svm_linear.metadata.json")),
 )
 NSL_RESULTS_FILE = Path("results/nsl_kdd_results.json")
+KAGGLE_SUMMARY_FILE = Path("results/kaggle_dataset_summary.json")
 DATASET_FILES = {
     "Kaggle": Path("data/raw/kaggle_intrusion/cybersecurity_intrusion_data.csv"),
     "HDFS": Path("data/raw/hdfs_v1/anomaly_label.csv"),
@@ -41,6 +42,40 @@ DATASET_FILES = {
         Path("data/nsl_kdd/KDDTest+.txt"),
     ),
 }
+
+
+def _load_kaggle_summary(project_root: Path) -> dict[str, Any]:
+    summary_path = project_root / KAGGLE_SUMMARY_FILE
+    summary = json.loads(summary_path.read_text(encoding="utf-8-sig"))
+    if not isinstance(summary, dict):
+        raise ValueError(f"Kaggle summary must be a JSON object: {summary_path}")
+    if summary.get("dataset") != "Kaggle" or summary.get("label_column") != "attack_detected":
+        raise ValueError(
+            f"Kaggle summary must identify the attack_detected label column: "
+            f"{summary_path}"
+        )
+
+    total = summary.get("total_records")
+    normal = summary.get("normal_records")
+    anomaly = summary.get("anomaly_records")
+    counts = (total, normal, anomaly)
+    if any(
+        not isinstance(value, int) or isinstance(value, bool) or value < 0
+        for value in counts
+    ):
+        raise ValueError(f"Kaggle summary contains invalid record counts: {summary_path}")
+    if total != normal + anomaly:
+        raise ValueError(
+            f"Kaggle summary total does not match class counts: {summary_path}"
+        )
+
+    return {
+        "dataset": "Kaggle",
+        "total": total,
+        "normal": normal,
+        "anomaly": anomaly,
+        "source": str(KAGGLE_SUMMARY_FILE),
+    }
 
 
 def _metric_row(
@@ -136,7 +171,10 @@ def load_metrics(project_root: str) -> tuple[list[dict[str, Any]], list[str]]:
 def _load_counts(dataset: str, project_root: Path) -> dict[str, Any]:
     if dataset == "Kaggle":
         path = project_root / DATASET_FILES[dataset]
-        labels = pd.read_csv(path, usecols=["attack_detected"])["attack_detected"]
+        try:
+            labels = pd.read_csv(path, usecols=["attack_detected"])["attack_detected"]
+        except FileNotFoundError:
+            return _load_kaggle_summary(project_root)
         numeric_labels = pd.to_numeric(labels, errors="coerce")
         if numeric_labels.isna().any() or not set(numeric_labels.unique()).issubset({0, 1}):
             raise ValueError("Kaggle attack_detected labels must contain only 0 and 1.")
@@ -190,10 +228,10 @@ def load_dataset_counts(dataset: str, project_root: str) -> dict[str, Any]:
     """Return actual class counts, or a user-visible error for unavailable data."""
     try:
         return _load_counts(dataset, Path(project_root))
-    except FileNotFoundError:
+    except FileNotFoundError as error:
         return {
             "dataset": dataset,
-            "error": f"Dataset labels for {dataset} were not found in this project.",
+            "error": f"Could not find labels for {dataset}: {error}",
         }
     except (OSError, UnicodeError, pd.errors.ParserError, ValueError, KeyError) as error:
         return {"dataset": dataset, "error": f"Could not read {dataset} labels: {error}"}

@@ -1,0 +1,8 @@
+{
+  "dataset": "Kaggle",
+  "label_column": "attack_detected",
+  "total_records": 9537,
+  "normal_records": 5273,
+  "anomaly_records": 4264,
+  "source": "data/raw/kaggle_intrusion/cybersecurity_intrusion_data.csv"
+}
